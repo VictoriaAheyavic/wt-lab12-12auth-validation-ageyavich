@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("wt-lab5-5razor-ageyavich")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d07f742f29f1666ccb1f345153caf14459b866c")]
 [assembly: System.Reflection.AssemblyProductAttribute("wt-lab5-5razor-ageyavich")]
 [assembly: System.Reflection.AssemblyTitleAttribute("wt-lab5-5razor-ageyavich")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

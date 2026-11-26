@@ -1,33 +1,43 @@
 @page
 @model wt_lab5_5razor_ageyavich.Pages.Products.IndexModel
-@{
-    ViewData["Title"] = "Каталог";
-}
 
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="fw-bold">Каталог товаров</h1>
-        <a asp-page="/Products/Create" class="btn btn-primary">➕ Добавить товар</a>
-    </div>
+<h1>Товары</h1>
 
-    <div class="row g-4">
+<form method="get">
+    <input type="text" name="Search" value="@Model.Search" placeholder="Название товара" />
+    <button type="submit">Найти</button>
+    <a asp-page="Index">Сбросить</a>
+</form>
+
+<p>
+    <a asp-page="Create">Создать новый</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Цена</th>
+            <th>Доступность</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
         @foreach (var product in Model.Products)
         {
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm rounded-4">
-                    <div class="card-body">
-                        <span class="badge bg-secondary mb-2">ID: @product.Id</span>
-                        @if (product.IsAvailable)
-                        {
-                            <span class="badge bg-success mb-2">В наличии</span>
-                        }
-                        <h5 class="card-title fw-bold">@product.Name</h5>
-                        <p class="text-muted mb-2">@product.Category</p>
-                        <p class="fs-4 fw-bold text-primary">@product.Price.ToString("N0") ₽</p>
-                        <a asp-page="/Products/Details" asp-route-id="@product.Id" class="btn btn-outline-primary">Подробнее</a>
-                    </div>
-                </div>
-            </div>
+            <tr>
+                <td>@product.Id</td>
+                <td>@product.Name</td>
+                <td>@product.Category</td>
+                <td>@product.Price</td>
+                <td>@(product.IsAvailable ? "Да" : "Нет")</td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@product.Id">Изменить</a> |
+                    <a asp-page="Delete" asp-route-id="@product.Id">Удалить</a>
+                </td>
+            </tr>
         }
-    </div>
-</div>
+    </tbody>
+</table>

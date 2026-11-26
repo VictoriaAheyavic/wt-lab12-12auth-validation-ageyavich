@@ -1,35 +1,40 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using wt_lab5_5razor_ageyavich.Models;
+using Microsoft.EntityFrameworkCore;
 using wt_lab5_5razor_ageyavich.Data;
+using wt_lab5_5razor_ageyavich.Models;
 
 namespace wt_lab5_5razor_ageyavich.Pages.Products;
 
 public class EditModel : PageModel
 {
+    private readonly AppDbContext _context;
+
+    public EditModel(AppDbContext context)
+    {
+        _context = context;
+    }
+
     [BindProperty]
     public Product Product { get; set; } = new();
 
-    public IActionResult OnGet(int id)
+    public async Task<IActionResult> OnGetAsync(int? id)
     {
-        var prod = ProductStore.Products.FirstOrDefault(x => x.Id == id);
-        if (prod == null) return NotFound();
-        Product = prod;
+        if (id == null) return NotFound();
+
+        Product = await _context.Products.FindAsync(id);
+        if (Product == null) return NotFound();
+
         return Page();
     }
 
-    public IActionResult OnPost()
+    public async Task<IActionResult> OnPostAsync()
     {
         if (!ModelState.IsValid) return Page();
 
-        var existing = ProductStore.Products.FirstOrDefault(x => x.Id == Product.Id);
-        if (existing == null) return NotFound();
+        _context.Attach(Product).State = EntityState.Modified;
+        await _context.SaveChangesAsync();
 
-        existing.Name = Product.Name;
-        existing.Category = Product.Category;
-        existing.Price = Product.Price;
-        existing.IsAvailable = Product.IsAvailable;
-
-        return RedirectToPage("/Products/Index");
+        return RedirectToPage("./Index");
     }
 }

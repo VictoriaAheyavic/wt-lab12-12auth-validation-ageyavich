@@ -16,4 +16,6 @@ public class Product
     public decimal Price { get; set; }
 
     public bool IsAvailable { get; set; } = true;
+
+    public string Description { get; set; } = "";
 }
