@@ -19,6 +19,9 @@ if (rawConnectionString.StartsWith("postgres://") || rawConnectionString.StartsW
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
 
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession();
+
 builder.Services.AddRazorPages();
 
 var app = builder.Build();
@@ -37,6 +40,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.UseRouting();
+app.UseSession();
 app.UseAuthorization();
 app.MapRazorPages();
 

@@ -2953,11 +2953,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Mikhail\\Desktop\\4.1 курс\\WT\\8\\wt-lab5-5razor-ageyavich\\wt-lab5-5razor-ageyavich.csproj",
+      "projectUniqueName": "C:\\Users\\Mikhail\\Desktop\\4.1 курс\\WT\\12\\wt-lab5-5razor-ageyavich\\wt-lab5-5razor-ageyavich.csproj",
       "projectName": "wt-lab5-5razor-ageyavich",
-      "projectPath": "C:\\Users\\Mikhail\\Desktop\\4.1 курс\\WT\\8\\wt-lab5-5razor-ageyavich\\wt-lab5-5razor-ageyavich.csproj",
+      "projectPath": "C:\\Users\\Mikhail\\Desktop\\4.1 курс\\WT\\12\\wt-lab5-5razor-ageyavich\\wt-lab5-5razor-ageyavich.csproj",
       "packagesPath": "C:\\Users\\Mikhail\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Mikhail\\Desktop\\4.1 курс\\WT\\8\\wt-lab5-5razor-ageyavich\\obj\\",
+      "outputPath": "C:\\Users\\Mikhail\\Desktop\\4.1 курс\\WT\\12\\wt-lab5-5razor-ageyavich\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
